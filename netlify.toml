@@ -1,7 +1,11 @@
-# Netlify runs Next.js by itself; this only makes sure old settings from the static site can't get in the way.
 [build]
   command = "npm run build"
   publish = ".next"
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Without this, Netlify serves the build folder as plain files and every page is "not found".
+# The site was first set up as plain HTML, so Netlify doesn't add its Next.js support by itself.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

@@ -1,0 +1,7 @@
+# Netlify runs Next.js by itself; this only makes sure old settings from the static site can't get in the way.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"

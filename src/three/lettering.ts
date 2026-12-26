@@ -62,7 +62,7 @@ export class Lettering {
 
   constructor(private stage: Stage, private heading: HTMLElement) {
     this.face = new MeshPhysicalMaterial({ color: tone("letter"), roughness: 0.5, specularIntensity: 0.14 });
-    this.side = new MeshStandardMaterial({ color: tone("letter-side"), roughness: 0.55 });
+    this.side = new MeshStandardMaterial({ color: tone("letter-side"), emissive: tone("letter-side", 0.42), roughness: 0.9 });
     this.measure();
     if (this.still) this.rise.jump(1);
     stage.scene.add(this.group);

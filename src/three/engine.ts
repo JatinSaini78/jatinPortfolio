@@ -88,7 +88,7 @@ void main() {
     p = instanceMatrix * p;
   #endif
   p = modelMatrix * p;
-  p.xy += vec2(0.37, -0.68) * max(0.0, p.z + depth);
+  p.xy += vec2(0.2, -0.34) * max(0.0, p.z + depth);
   gl_Position = projectionMatrix * viewMatrix * vec4(p.xy, -depth, 1.0);
 }`,
   fragmentShader: "void main() { gl_FragColor = vec4(1.0); }",

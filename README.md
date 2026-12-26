@@ -25,5 +25,6 @@ npm run typecheck
 
 To change the palette, edit the colours in `globals.css`, then `themeColor` in `src/app/layout.tsx`, `src/app/icon.svg` and `tools/resume.html`, and run the two export tools.
 
-**Before launch:** set `NEXT_PUBLIC_SITE_URL` when there is a custom domain (Vercel's own domain works automatically).
+**Hosting:** Netlify builds every push to `main` (`netlify.toml`) and fills in the site's address by itself.
+Always update with `git push`: GitHub's web upload stops at 100 files, and the site then fails to build.
 To show a GitHub link, set `github` in `src/data/portfolio.ts`.

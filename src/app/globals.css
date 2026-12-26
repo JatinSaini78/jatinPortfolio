@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+/* The whole palette. The 3D scenes read these too (`tone` in src/three/engine.ts), so change a colour here only. */
+@theme static {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-brand: #2f55ff;        /* hero, contact, the current place */
+  --color-on-brand: #ffffff;     /* text on it */
+  --color-brand-deep: #2340d9;   /* the same colour for text on white */
+  --color-brand-light: #a9b9ff;  /* and for text on ink */
+  --color-brand-shade: #06104a;  /* shadows that fall on it, and the thumb-reach arcs */
+  --color-letter: #ffffff;       /* the thick headline, front and sides */
+  --color-letter-side: #7f98ff;
+  --color-ink: #0b1030;
+  --color-ink-soft: #474c68;     /* secondary text on white */
+  --color-mist: #eef0fb;
+  --color-rule: #d3d8ee;
+
+  --font-display: var(--font-expanded), "Arial Black", sans-serif;
+  --font-sans: var(--font-gothic), "Helvetica Neue", Arial, sans-serif;
+
+  --text-hero: clamp(2.4rem, 11.6vw, 11.2rem);
+  --text-hero-lg: clamp(3.1rem, 16.2vw, 5.6rem);
+  /* Three levels under the hero: an app's name, a section, a chapter. */
+  --text-title: clamp(min(2.6rem, 11.8vw), 8vw, 7.5rem);
+  --text-section: clamp(min(2.4rem, 10.6vw), 5.6vw, 5.5rem);
+  --text-heading: clamp(1.9rem, 4.2vw, 4rem);
+  --text-lead: clamp(1.2rem, 1.7vw, 1.6rem);
+
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 52rem;
+  --breakpoint-lg: 68rem;
+
+  --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  /* Safari paints the page's own colour behind its bars and past either end of a scroll */
+  html:has([data-page="home"]) { --page: var(--color-brand); }
+  html:has([data-page="linkle"]) { --page: #0c0812; }
+  html:has([data-page="hydrapet"]) { --page: #f6e6c8; }
+  html { scroll-behavior: smooth; --above: 1.5rem; scroll-padding-block: var(--above) 6rem; background: var(--page, var(--color-white)); -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font-sans); color: var(--color-ink); font-size: 1.0625rem; line-height: 1.5; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+  /* Focus never hides under the navigation; section links still land on the section's own edge */
+  @media (width >= 52rem) { html { --above: 5rem; scroll-padding-bottom: 1.5rem; } }
+  section[id], main { scroll-margin-top: calc(-1 * var(--above)); }
+  /* The 3D canvases are wider than their phones; none of them may widen the page */
+  main { overflow-x: clip; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-brand); color: var(--color-on-brand); }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; }
+}
+
+@utility wrap { width: 100%; max-width: 92rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4.5vw, 4.5rem); }
+@utility display { font-family: var(--font-display); font-weight: 400; line-height: 0.92; letter-spacing: -0.035em; }
+@utility section-pad { padding-block: clamp(4.5rem, 8.5vw, 8.5rem); }
+/* Room under the last line for the phone tab bar */
+@utility above-tabs { padding-bottom: calc(7rem + env(safe-area-inset-bottom)); @media (width >= 52rem) { padding-bottom: 2.5rem; } }
+@utility tap { min-height: 2.75rem; }
+
+/* ---------- Buttons ---------- */
+@layer components {
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+    min-height: 3.5rem; max-width: 100%; padding: 0 clamp(1rem, 4.3vw, 1.6rem); border-radius: 99px;
+    font-weight: 600; font-size: clamp(0.95rem, 4.6vw, 1.0625rem); line-height: 1.1; white-space: nowrap;
+    transition: background-color 0.2s, color 0.2s, scale 0.35s var(--ease-ios);
+  }
+  .btn:active { scale: 0.96; }
+  .btn-ink { background: var(--color-ink); color: #fff; }
+  .btn-line { box-shadow: inset 0 0 0 2px currentColor; }
+  @media (hover: hover) {
+    .btn-ink:hover { background: color-mix(in srgb, var(--color-ink) 82%, white); }
+    .btn-line:hover { background: var(--color-ink); color: #fff; box-shadow: none; }
+  }
+
+  .link { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); transition: text-decoration-color 0.2s; }
+  .link:hover { text-decoration-color: currentColor; }
+}
+
+/* ---------- iOS switch ---------- */
+.switch { display: inline-flex; flex: none; width: 3.25rem; height: 2rem; padding: 0.19rem; border-radius: 99px; background: color-mix(in srgb, currentColor 28%, transparent); transition: background-color 0.3s; }
+.switch::after { content: ""; height: 100%; aspect-ratio: 1; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px rgb(0 0 0 / 0.25); transition: translate 0.4s var(--ease-ios); }
+[aria-checked="true"] > .switch { background: var(--switch-on, currentColor); }
+[aria-checked="true"] > .switch::after { translate: 1.25rem 0; }
+
+/* The phone tab bar steps aside while someone is typing */
+body:has(textarea:focus, input[type="text"]:focus) .tab-bar { display: none; }
+
+/* ---------- iPhone ---------- */
+.phone {
+  container-type: inline-size; position: relative; width: var(--phone-w, 20rem); max-width: 100%;
+  aspect-ratio: 426 / 898; flex: none;
+}
+.phone-body {
+  position: absolute; inset: 0; border-radius: 16.4cqw; padding: 2.8cqw;
+  background: #0c0c0e;
+  box-shadow: inset 0 0 0 0.5cqw #4e4f55, inset 0 0 0 0.9cqw #17181b, 0 5cqw 12cqw -4cqw rgb(0 0 0 / 0.42);
+}
+.phone-screen {
+  container-type: inline-size; position: relative; width: 100%; height: 100%; overflow: hidden;
+  border-radius: 13.6cqw; background: #000; isolation: isolate;
+}
+.phone-island {
+  position: absolute; z-index: 30; top: 1.7%; left: 50%; translate: -50% 0;
+  width: 31%; aspect-ratio: 3.4; border-radius: 99px; background: #000; pointer-events: none;
+}
+.phone-key { position: absolute; background: #2c2d31; width: 0.8cqw; border-radius: 1cqw; }
+/* The same phone once it has a WebGL body: the drawn one steps aside, the screen stays */
+.phone-3d { touch-action: pan-y; isolation: isolate; }
+.phone-canvas { position: absolute; z-index: -1; left: -55%; top: -18%; width: 210%; height: 136%; max-width: none; pointer-events: none;
+  /* Drops and long shadows fade out before the canvas ends */
+  mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent), linear-gradient(transparent, #000 9%, #000 91%, transparent); mask-composite: intersect; }
+.phone-glare { display: none; position: absolute; inset: 0 -100%; z-index: 40; pointer-events: none; }
+.phone[data-solid] > .phone-key { visibility: hidden; }
+.phone[data-solid] > .phone-body { background: none; box-shadow: none; }
+.phone[data-solid] .phone-screen { transform-origin: 0 0; will-change: transform; }
+.phone[data-solid] .phone-glare {
+  display: block; background: linear-gradient(102deg, transparent 38%, rgb(255 255 255 / 0.1) 49%, rgb(255 255 255 / 0.05) 53%, transparent 62%);
+  translate: calc(var(--glare, 0) * 45%) 0;
+}
+.phone[data-back] .phone-screen { visibility: hidden; }
+.shot { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; user-select: none; -webkit-user-drag: none; }
+
+/* Case study opener: the app's next screens, stacked away behind the first */
+.deck { transform-origin: 100% 50%; translate: calc(var(--n) * 31%) 0; scale: calc(1 - var(--n) * 0.09); }
+
+.deck-canvas { z-index: 0; left: -45%; top: -14%; width: 260%; height: 128%; max-width: none; }
+.deck + .deck { z-index: -1; }
+:is([data-solid] > .deck, [data-apart] .apart-flat) { visibility: hidden; }
+
+/* The iPhone taken apart. It stays in view while the skills scroll past; on phones, above them. */
+.skill-stage { display: none; }
+@media (width >= 68rem) { .skill-stage { display: block; position: sticky; top: 5.5rem; height: min(calc(100svh - 7rem), 52rem); } }
+@media (width < 68rem) and (height >= 38rem) {
+  .skill-stage { display: block; position: sticky; z-index: 2; top: 0; height: 38svh; margin-inline: calc(-1 * clamp(1.25rem, 4.5vw, 4.5rem)); background: linear-gradient(var(--color-ink) 88%, transparent); }
+}
+[data-flat] :is(.skill-stage, .turn-phone, .apart-control) { display: none; }
+@media (scripting: none) { .skill-stage, .turn-phone, .apart-control { display: none; } }
+.skill { transition: background-color 0.4s; }
+.skill::before { content: ""; position: absolute; left: 0; top: -1px; width: 100%; border-top: 2px solid var(--color-brand-light); transform-origin: 0 0; scale: 0 1; transition: scale 0.6s var(--ease-ios); }
+.skill[data-on]::before { scale: 1 1; }
+
+.months[data-solid] > span { visibility: hidden; }
+
+.range { display: block; width: 100%; height: 2.75rem; appearance: none; background: none; cursor: grab; }
+.range::-webkit-slider-runnable-track { height: 0.4rem; border-radius: 9px; background: color-mix(in srgb, currentColor 30%, transparent); }
+.range::-moz-range-track { height: 0.4rem; border-radius: 9px; background: color-mix(in srgb, currentColor 30%, transparent); }
+.range::-webkit-slider-thumb { appearance: none; width: 2rem; height: 2rem; margin-top: -0.8rem; border-radius: 50%; background: var(--accent); }
+.range::-moz-range-thumb { width: 2rem; height: 2rem; border: 0; border-radius: 50%; background: var(--accent); }
+
+/* A long screenshot that scrolls behind fixed bars */
+.scroller { position: absolute; inset: 0; overflow-y: auto; scrollbar-width: none; overscroll-behavior: auto; }
+.scroller::-webkit-scrollbar { display: none; }
+
+/* The touch marker: shows where a screen can be tapped */
+.touch { position: absolute; z-index: 20; border-radius: 4cqw; }
+.touch::after {
+  content: ""; position: absolute; top: 50%; left: 50%; width: 11cqw; aspect-ratio: 1; margin: -5.5cqw 0 0 -5.5cqw;
+  border-radius: 50%; background: color-mix(in srgb, var(--color-brand) 75%, transparent); box-shadow: 0 0 0 0.7cqw #fff, 0 0 0 1.3cqw rgb(0 0 0 / 0.5);
+  animation: touch 2.2s var(--ease-ios) infinite;
+}
+.touch-right::after { left: 84%; }
+@keyframes touch { 0%, 100% { scale: 1; opacity: 1; } 45% { scale: 0.72; opacity: 0.75; } }
+
+/* ---------- HydraPet liquid ---------- */
+.wave { position: absolute; left: 0; bottom: 100%; margin-bottom: -1px; width: 200%; height: 2.4cqw; animation: wave 3s linear infinite; }
+@keyframes wave { to { translate: -50% 0; } }
+.confetti i { position: absolute; top: -6%; width: 2.2cqw; height: 3.4cqw; animation: confetti 1.9s cubic-bezier(0.2, 0.6, 0.5, 1) both; }
+@keyframes confetti { to { translate: var(--dx) 120cqw; rotate: var(--r); opacity: 0; } }
+
+/* A headline standing in 3D keeps its HTML underneath, see-through, for reading and selecting */
+[data-letters][data-solid] { color: transparent; }
+
+/* ---------- Scroll reveals. CSS only, so content is always there without JS ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* The gallery turns each phone to face you as it reaches the middle, like Cover Flow */
+    .flow { perspective: 90rem; }
+    .flow .phone { animation: flow linear both; animation-timeline: view(inline); }
+    .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  }
+  @keyframes flow { from { transform: rotateY(-46deg) scale(0.9); } 38%, 62% { transform: none; } to { transform: rotateY(46deg) scale(0.9); } }
+  @keyframes rise { from { opacity: 0; translate: 0 2.5rem; } }
+
+  .arc { animation: arc 1.4s var(--ease-ios) both; transform-origin: 100% 100%; }
+  @keyframes arc { from { scale: 0.6; opacity: 0; } }
+}
+
+/* ---------- Page transitions ---------- */
+::view-transition-group(.phone-morph) { animation-duration: 520ms; animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1); }
+::view-transition-old(root) { animation-duration: 160ms; }
+::view-transition-new(root) { animation-duration: 320ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+@media print { .no-print { display: none !important; } }

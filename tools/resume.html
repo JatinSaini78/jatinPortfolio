@@ -3,44 +3,33 @@
 <head>
 <meta charset="utf-8">
 <title>Jatin Saini - iOS Developer - Resume</title>
-<!-- Source for assets/Jatin-Saini-iOS-Resume.pdf. Edit here, then re-export with tools/export-resume.js.
-     ATS notes: one column, standard section names, real text (no images or tables), a common font. -->
+<!-- Source for public/Jatin-Saini-iOS-Resume.pdf. Edit here, then re-export with tools/export-resume.js.
+     ATS notes: one column, standard section names, real text (no images or tables), a common font for the body.
+     It must stay on one A4 page: the export stops with an error if the text no longer fits. -->
+<link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&display=swap" rel="stylesheet">
 <style>
   @page { size: A4; margin: 0; }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 400 9pt/1.45 Arial, "Helvetica Neue", Helvetica, sans-serif; color: #1f1f1f; }
-  .page { width: 210mm; height: 297mm; overflow: hidden; padding: 9mm 14mm 7mm; }
+  /* An explicit white: without it the page is transparent, and some previews show it black */
+  html, body { margin: 0; background: #fff; }
+  body { font: 400 9.6pt/1.42 Arial, "Helvetica Neue", Helvetica, sans-serif; color: #15182b; }
+  .page { width: 210mm; height: 297mm; overflow: hidden; padding: 11mm 15mm 9mm; background: #fff; }
 
-  h1, .title, .contact { text-align: center; }
-  h1 { margin: 0; font-size: 21pt; font-weight: 700; letter-spacing: .2pt; color: #111; }
-  .title { margin: 3pt 0 0; font-size: 11pt; font-weight: 700; color: #7c2d3e; }
-  .contact { margin: 4pt 0 0; color: #333; }
-  .contact a { color: inherit; text-decoration: none; }
+  h1 { margin: 0; font: 400 25pt/1 "Special Gothic Expanded One", Arial, sans-serif; letter-spacing: -.5pt; color: #0b1030; }
+  .title { margin: 5pt 0 0; font-size: 11.5pt; font-weight: 700; color: #2340d9; }
+  .contact { margin: 3pt 0 0; color: #333; }
+  a { color: inherit; text-decoration: none; }
 
-  h2 {
-    margin: 10pt 0 5pt;
-    padding-bottom: 2pt;
-    border-bottom: .8pt solid #7c2d3e;
-    font-size: 10pt;
-    font-weight: 700;
-    letter-spacing: .9pt;
-    text-transform: uppercase;
-    color: #7c2d3e;
-  }
+  h2 { margin: 10pt 0 4.5pt; padding-bottom: 2.5pt; border-bottom: .9pt solid #2340d9; font-size: 11.5pt; line-height: 1.1; color: #2340d9; }
+  h3 { display: flex; justify-content: space-between; gap: 12pt; margin: 0; font-size: 10.4pt; line-height: 1.35; }
+  h3 span { font-size: 9.6pt; font-weight: 400; color: #474c68; }
   p { margin: 0; }
-
-  .role { margin-top: 6pt; }
-  .role:first-of-type { margin-top: 0; }
-  .role__line { display: flex; justify-content: space-between; gap: 12pt; }
-  .role__title { font-weight: 700; font-size: 9.8pt; }
-  .role__date { white-space: nowrap; color: #444; }
-  .role__sub { font-style: italic; color: #444; }
-  ul { margin: 2pt 0 0; padding-left: 12pt; }
-  li { margin: 1.5pt 0; padding-left: 1pt; }
-  .tech { margin-top: 2pt; color: #444; }
-  .tech b { color: #1f1f1f; }
-
-  .skills p { display: grid; grid-template-columns: 37mm 1fr; margin: 2pt 0; }
+  .role + .role { margin-top: 6.5pt; }
+  ul { margin: 2pt 0 0; padding-left: 11pt; }
+  li { margin: 1.3pt 0; padding-left: 1pt; }
+  li::marker { color: #2340d9; }
+  .tech { margin-top: 2pt; color: #474c68; }
+  .skills p { margin: 2pt 0; }
 </style>
 </head>
 <body>
@@ -48,88 +37,71 @@
   <h1>Jatin Saini</h1>
   <p class="title">iOS Developer</p>
   <p class="contact">
-    <a href="mailto:js32640@gmail.com">js32640@gmail.com</a> | +91 84397 48407 |
-    <a href="https://www.linkedin.com/in/jatinsaini07">linkedin.com/in/jatinsaini07</a>
+    <a href="mailto:js32640@gmail.com">js32640@gmail.com</a> | <a href="tel:+918439748407">+91 84397 48407</a> |
+    <a href="https://www.linkedin.com/in/jatinsaini07">linkedin.com/in/jatinsaini07</a><span id="site"></span>
   </p>
 
   <h2>Summary</h2>
-  <p>iOS Developer with <b>1+ year of experience</b> building production iOS applications, leveraging AI-driven development to improve productivity and deliver reliable user-focused features. Experienced in API integration, debugging, and App Store releases, with a focus on clean and maintainable code.</p>
+  <p>iOS Developer with <b>1.5 years of experience</b> building native iPhone apps in <b>Swift, SwiftUI and UIKit</b>. Develops client apps at Zapplogics, from the first screen to App Store submission. Helped migrate Asuaaq, an app live on the App Store, from UIKit to SwiftUI. Sole iOS developer of two personal apps, Linkle and HydraPet.</p>
+
+  <h2>Skills</h2>
+  <div class="skills">
+    <p><b>Languages and UI:</b> Swift, SwiftUI, UIKit, accessibility (VoiceOver, Dynamic Type), localization (RTL)</p>
+    <p><b>Architecture:</b> MVVM, @Observable, Combine, repository pattern, dependency injection</p>
+    <p><b>Concurrency and data:</b> async/await, actors, SwiftData, Core Data, Keychain, Codable, JSON</p>
+    <p><b>Backend:</b> REST APIs, push notifications, Firebase (Authentication, Firestore, Realtime Database, Storage, Analytics)</p>
+    <p><b>Apple frameworks:</b> MapKit, CoreLocation, EventKit, PhotosUI, StoreKit 2, UserNotifications, Sign in with Apple</p>
+    <p><b>Tools and quality:</b> Xcode, Git, GitHub, Swift Package Manager, TestFlight, App Store Connect, debugging</p>
+    <p><b>Agentic AI:</b> Claude Code, Cursor, Codex, Antigravity, MCP, spec-driven workflows, prompt engineering</p>
+  </div>
 
   <h2>Experience</h2>
   <div class="role">
-    <div class="role__line">
-      <p class="role__title">iOS Developer, Zapplogics Solution LLP</p>
-      <p class="role__date">Sep 2025 – Present</p>
-    </div>
+    <h3>iOS Developer, Zapplogics Solution LLP <span>Sep 2025 – Present</span></h3>
     <ul>
-      <li>Develop and maintain production iOS applications using <b>Swift, SwiftUI, UIKit</b>, and MVVM architecture.</li>
-      <li>Support the release lifecycle through <b>TestFlight and App Store Connect</b>, including build distribution and App Review preparation.</li>
-      <li>Integrate REST APIs and Firebase services including Authentication, Firestore, Storage, Analytics, and push notifications.</li>
-      <li>Investigate and resolve crashes, UI defects, and performance issues in collaboration with QA to improve release stability.</li>
+      <li>Build and maintain client iPhone apps in <b>Swift, SwiftUI and UIKit</b>, using MVVM.</li>
+      <li>Prepare releases in <b>TestFlight and App Store Connect</b>, and submit them for App Review.</li>
+      <li>Integrate <b>REST APIs, push notifications and Firebase</b> (Authentication, Firestore, Storage, Analytics).</li>
+      <li>Work with QA to find and fix crashes, UI defects and performance issues before release.</li>
+      <li>Collaborate with designers and backend developers, and turn repeated screens into reusable components.</li>
     </ul>
   </div>
-
   <div class="role">
-    <div class="role__line">
-      <p class="role__title">iOS Developer Intern, Rudra IT Network</p>
-      <p class="role__date">Jul 2025 – Aug 2025</p>
-    </div>
+    <h3>iOS Developer Intern, Rudra IT Network <span>Jul 2025 – Aug 2025</span></h3>
     <ul>
-      <li>Worked on Asuaaq, a buy-and-sell classifieds iOS application live on the App Store.</li>
-      <li>Migrated the application from <b>UIKit to SwiftUI</b> and rebuilt screens using MVVM architecture.</li>
-      <li>Integrated REST APIs and Firebase for listing data and backend communication.</li>
-      <li>Implemented English and Arabic localization with right-to-left (RTL) layouts.</li>
+      <li>Helped migrate <b>Asuaaq</b>, a classifieds app <a href="https://apps.apple.com/app/asuaaq/id1539385826"><u>live on the App Store</u></a>, from <b>UIKit to SwiftUI</b> with MVVM.</li>
+      <li>Added Arabic localization with right-to-left (RTL) layouts.</li>
+      <li>Integrated REST APIs and Firebase for listing data, and fixed SwiftUI and API integration bugs.</li>
     </ul>
   </div>
 
   <h2>Projects</h2>
   <div class="role">
-    <div class="role__line">
-      <p class="role__title">Linkle – social planning iOS app</p>
-      <p class="role__date">Personal project</p>
-    </div>
+    <h3>Linkle, social planning app <span>Personal project, sole iOS developer</span></h3>
     <ul>
-      <li>Built a native SwiftUI app for discovering, joining and hosting small local plans, with group chat, profiles and subscriptions.</li>
-      <li>Structured it as feature-based MVVM with @Observable view models, repositories, environment-based DI and typed NavigationStack routing with deep links.</li>
-      <li>Built real-time group chat on <b>Firebase Realtime Database</b> with optimistic sending, an offline outbox, polls and security rules, plus waitlist and last-spot race handling.</li>
-      <li>Integrated MapKit, CoreLocation, EventKit, PhotosUI and Sign in with Apple.</li>
-      <li>Wrote <b>unit tests with Swift Testing</b> for business rules such as waitlists, plan states and polls.</li>
+      <li>Built 104 Figma screens across 13 user flows in <b>SwiftUI and Swift 6</b>, using 29 reusable components.</li>
+      <li>Developed <b>real-time group chat</b> with Firebase, including polls, automatic retry for messages sent offline, and security rules that prevent impersonation.</li>
+      <li>Linked phone, Apple and email sign-in to a single phone-verified account, preventing duplicates.</li>
+      <li>Added cancellation and timeouts to Firebase calls, so no task keeps running after a screen closes.</li>
+      <li>Separated the UI from the backend with MVVM and repository protocols, so either can change independently.</li>
     </ul>
+    <p class="tech"><b>Tech:</b> Swift 6, SwiftUI, Firebase, StoreKit 2, MapKit, EventKit, CoreLocation, PhotosUI</p>
   </div>
-
   <div class="role">
-    <div class="role__line">
-      <p class="role__title">HydraPet – hydration-tracking iOS app</p>
-      <p class="role__date">Personal project · In development</p>
-    </div>
+    <h3>HydraPet, hydration tracking app <span>Personal project, sole iOS developer</span></h3>
     <ul>
-      <li>Building a SwiftUI hydration app where an animal companion fills up as the user drinks, across 13 weighted drink types.</li>
-      <li>Implemented calendar-day streaks with Bounce Back, challenges, unlockable companions, weekly insights and reminders.</li>
-      <li>Added SwiftData persistence, live Arabic RTL switching, and unit tests for streaks and day boundaries.</li>
+      <li>Built a water tracker in <b>SwiftUI and SwiftData</b>, where an animal companion fills up as the user logs drinks.</li>
+      <li>Implemented 13 drink types, 19 challenges, streak recovery, weekly insights and reminders.</li>
+      <li>Corrected an error in the specified fill formula, so the drink layers always add up to the total.</li>
+      <li>Localized the app in 8 languages, including Arabic (RTL), with instant in-app switching.</li>
+      <li>Used an <b>agentic AI workflow</b>: approved each spec, had coding agents build it, and checked the result.</li>
     </ul>
-  </div>
-
-  <h2>Skills</h2>
-  <div class="skills">
-    <p><b>Languages &amp; UI</b> Swift, SwiftUI, UIKit, MVVM, Combine, Observation (@Observable)</p>
-    <p><b>Concurrency &amp; data</b> Swift Concurrency (async/await, Task, actors), Codable, JSON, SwiftData, Core Data, UserDefaults, @AppStorage</p>
-    <p><b>Backend &amp; services</b> REST APIs, Firebase (Authentication, Firestore, Realtime Database, Storage, Analytics), push notifications</p>
-    <p><b>App Store delivery</b> App Store Connect, TestFlight</p>
-    <p><b>Frameworks &amp; testing</b> MapKit, EventKit, localization (English/Arabic, RTL), Swift Testing, debugging, performance optimization</p>
-    <p><b>Tools</b> Xcode, Git, GitHub, Swift Package Manager, AI coding tools (Claude, Cursor, Codex, Antigravity)</p>
+    <p class="tech"><b>Tech:</b> Swift, SwiftUI, SwiftData, AsyncStream, UserNotifications, ImageRenderer, String Catalogs</p>
   </div>
 
   <h2>Education</h2>
-  <div class="role__line">
-    <p><b>Bachelor of Computer Applications (BCA)</b>, Chaudhary Charan Singh University, Meerut</p>
-    <p class="role__date">Jun 2025</p>
-  </div>
-
-  <h2>Certifications</h2>
-  <div class="role__line">
-    <p><b>Complete iOS 16 Developer with SwiftUI and 10 Apps</b>, Udemy</p>
-    <p class="role__date">Jul 2025</p>
-  </div>
+  <h3>Bachelor of Computer Applications (BCA) <span>Jun 2025</span></h3>
+  <p>Chaudhary Charan Singh University, Meerut</p>
 </div>
 </body>
 </html>
